@@ -94,9 +94,14 @@ ffmpeg -framerate 30 -i CAMERA_06_LocationReveal_%04d.png -c:v libx264 -crf 16 -
 |---|---|
 | 01_prepare_geodata.py, 02_prepare_vectors.py | เตรียมข้อมูล ใช้ Python ปกติกับ rasterio, pyproj, shapely, scipy, Pillow |
 | 03_build_scene.py | สร้าง .blend ใหม่ทั้งไฟล์ **เขียนทับงานที่แก้ด้วยมือ** |
-| 04_render.py | เรนเดอร์ |
+| 04_render.py | เรนเดอร์ (รองรับ Windows และ Blender 5.3 แล้ว) |
 | 05_validate.py | เปิดไฟล์ที่บันทึกแล้วและตรวจฉาก |
 | 06_export.py, 07_check_exports.py | ส่งออก และนำกลับเข้าเพื่อตรวจ |
+| 08_make_short.py | ตัดต่อวิดีโอสั้นจาก footage ที่มีอยู่ + ข้อความไทยใน `sources/short_overlays/` (ต้องมี ffmpeg) |
+
+## วิดีโอสั้น
+
+`renders/SHORT_wang_sam_mo_29s.mp4` — 29 วินาที 1920x1080 24 FPS H.264 ไม่มีเสียง เป็นฉบับร่างตัดต่อจาก `renders/PREVIEW_all_cameras.mp4` (960x540) พร้อมหัวเรื่อง คำบรรยายไทย และเครดิตแหล่งข้อมูลท้ายคลิป สร้างซ้ำได้ด้วย `python scripts/08_make_short.py` หากต้องการภาพ FINAL ระดับเต็มต้องเรนเดอร์ใหม่บนเครื่องที่มี GPU/RAM พอ หรือใช้ cloud render
 
 ## ไฟล์ส่งออก
 

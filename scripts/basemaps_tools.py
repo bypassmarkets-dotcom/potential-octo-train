@@ -22,7 +22,14 @@ def apply_output(s,kind,path):
     elif kind=='EXR': i.file_format='OPEN_EXR';i.color_mode='RGBA' if a else 'RGB';i.color_depth='16';i.exr_codec='DWAA'
     elif kind=='MP4': i.file_format='FFMPEG';i.color_mode='RGB';r.ffmpeg.format='MPEG4';r.ffmpeg.codec='H264';r.ffmpeg.constant_rate_factor='HIGH'
 def _curves(a):
-    return [f for f in a.fcurves]
+    """F-curves of an action. Blender <=4.x exposes Action.fcurves; 5.x stores them in layers > strips > channelbags."""
+    if hasattr(a,'fcurves'): return list(a.fcurves)
+    out=[]
+    for layer in getattr(a,'layers',()):
+        for strip in layer.strips:
+            for bag in getattr(strip,'channelbags',()):
+                out.extend(bag.fcurves)
+    return out
 def set_fps(s,fps):
     """Change FPS and keep every shot the same length in seconds."""
     old=s.render.fps

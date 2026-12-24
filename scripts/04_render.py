@@ -1,7 +1,10 @@
 """STEP F - CLI render.
 blender -b BASE_MAPS_BLENDER.blend -P scripts/04_render.py -- --shot 3 --format VERTICAL --quality FINAL --kind PNG [--fps 30 --start 1 --end 240 --step 1 --light MORNING --spp 32 --pct 50 --alpha --no-clouds --out DIR]
 --start/--end count inside the shot, from 1. An image sequence skips frames that already exist, so a stopped job can resume."""
-import bpy,sys,os,argparse,time,resource
+import bpy,sys,os,argparse,time
+try: import resource
+except ImportError: resource=None  # Windows has no resource module; peak memory is reported as -1
+def peak_mb(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//1024 if resource else -1
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,R+'/scripts');import basemaps_tools as bt
 a=argparse.ArgumentParser();g=a.add_argument;g('--shot',type=int,default=1);g('--format',default='LANDSCAPE',choices=bt.FORMATS);g('--quality',default='PREVIEW',choices=bt.QUALITY);g('--kind',default='PNG',choices=['PNG','EXR','MP4']);g('--fps',type=int,default=30);g('--start',type=int);g('--end',type=int);g('--step',type=int,default=1);g('--light',choices=bt.LIGHTING);g('--spp',type=int);g('--pct',type=int);g('--alpha',action='store_true');g('--no-clouds',action='store_true');g('--set',action='append',default=[]);g('--persistent',action='store_true',help='keep static data between frames: faster, more RAM');g('--out');g('--strips',type=int,default=1,help='split each frame into N horizontal strips to save RAM (PNG/EXR only)')
 a=a.parse_args(sys.argv[sys.argv.index('--')+1:]);s=bpy.context.scene;bt.set_fps(s,a.fps);bt.apply_format(s,a.format);bt.apply_quality(s,a.quality)
@@ -31,4 +34,4 @@ else:
     for f in range(lo,hi+1,a.step):
         p=f'{out}/{c.name}_{f-f0+1:04d}.{e}'
         if os.path.exists(p) and os.path.getsize(p):continue
-        t=time.time();s.frame_set(f);s.camera=c;bt.apply_output(s,a.kind,p);render_still(p);print(f'FRAME {f-f0+1} {time.time()-t:.1f}s peakMB {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//1024}',flush=True)
+        t=time.time();s.frame_set(f);s.camera=c;bt.apply_output(s,a.kind,p);render_still(p);print(f'FRAME {f-f0+1} {time.time()-t:.1f}s peakMB {peak_mb()}',flush=True)

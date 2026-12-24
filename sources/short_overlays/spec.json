@@ -1,0 +1,396 @@
+[
+ {
+  "file": "ov_title.png",
+  "grads": [
+   {
+    "x0": 0,
+    "y0": 0,
+    "x1": 1,
+    "y1": 0,
+    "stops": [
+     [
+      0,
+      "#C4000000"
+     ],
+     [
+      0.45,
+      "#70000000"
+     ],
+     [
+      0.72,
+      "#00000000"
+     ]
+    ]
+   },
+   {
+    "x0": 0,
+    "y0": 1,
+    "x1": 0,
+    "y1": 0,
+    "stops": [
+     [
+      0,
+      "#59000000"
+     ],
+     [
+      0.35,
+      "#31000000"
+     ],
+     [
+      0.62,
+      "#00000000"
+     ]
+    ]
+   }
+  ],
+  "rects": [
+   {
+    "x": 112,
+    "y": 668,
+    "w": 72,
+    "h": 6,
+    "color": "#FFF2C14E"
+   }
+  ],
+  "texts": [
+   {
+    "text": "TOUR DER WANG  ·  BASE MAPS",
+    "x": 112,
+    "y": 632,
+    "size": 28,
+    "weight": "SemiBold",
+    "font": "Leelawadee UI",
+    "color": "#FFF2C14E"
+   },
+   {
+    "text": "อำเภอวังสามหมอ",
+    "x": 106,
+    "y": 700,
+    "size": 136,
+    "weight": "Bold",
+    "font": "Leelawadee UI",
+    "color": "#FFFFFFFF"
+   },
+   {
+    "text": "แผนที่ 3D จากข้อมูลภูมิสารสนเทศ",
+    "x": 112,
+    "y": 898,
+    "size": 42,
+    "weight": "Normal",
+    "font": "Leelawadee UI",
+    "color": "#FFE8E2D6"
+   }
+  ]
+ },
+ {
+  "file": "ov_cap2.png",
+  "grads": [
+   {
+    "x0": 0,
+    "y0": 1,
+    "x1": 0,
+    "y1": 0,
+    "stops": [
+     [
+      0,
+      "#C6000000"
+     ],
+     [
+      0.35,
+      "#6D000000"
+     ],
+     [
+      0.62,
+      "#00000000"
+     ]
+    ]
+   }
+  ],
+  "rects": [
+   {
+    "x": 96,
+    "y": 928,
+    "w": 8,
+    "h": 56,
+    "color": "#FFF2C14E",
+    "radius": 2
+   }
+  ],
+  "texts": [
+   {
+    "text": "แนวภูเขาและผืนป่า",
+    "x": 126,
+    "y": 926,
+    "size": 54,
+    "weight": "Bold",
+    "font": "Leelawadee UI",
+    "color": "#FFFFFFFF"
+   }
+  ]
+ },
+ {
+  "file": "ov_cap3.png",
+  "grads": [
+   {
+    "x0": 0,
+    "y0": 1,
+    "x1": 0,
+    "y1": 0,
+    "stops": [
+     [
+      0,
+      "#C6000000"
+     ],
+     [
+      0.35,
+      "#6D000000"
+     ],
+     [
+      0.62,
+      "#00000000"
+     ]
+    ]
+   }
+  ],
+  "rects": [
+   {
+    "x": 96,
+    "y": 928,
+    "w": 8,
+    "h": 56,
+    "color": "#FFF2C14E",
+    "radius": 2
+   }
+  ],
+  "texts": [
+   {
+    "text": "ลำน้ำและแหล่งน้ำ",
+    "x": 126,
+    "y": 926,
+    "size": 54,
+    "weight": "Bold",
+    "font": "Leelawadee UI",
+    "color": "#FFFFFFFF"
+   }
+  ]
+ },
+ {
+  "file": "ov_cap4.png",
+  "grads": [
+   {
+    "x0": 0,
+    "y0": 1,
+    "x1": 0,
+    "y1": 0,
+    "stops": [
+     [
+      0,
+      "#C6000000"
+     ],
+     [
+      0.35,
+      "#6D000000"
+     ],
+     [
+      0.62,
+      "#00000000"
+     ]
+    ]
+   }
+  ],
+  "rects": [
+   {
+    "x": 96,
+    "y": 928,
+    "w": 8,
+    "h": 56,
+    "color": "#FFF2C14E",
+    "radius": 2
+   }
+  ],
+  "texts": [
+   {
+    "text": "ใจกลางอำเภอวังสามหมอ",
+    "x": 126,
+    "y": 926,
+    "size": 54,
+    "weight": "Bold",
+    "font": "Leelawadee UI",
+    "color": "#FFFFFFFF"
+   }
+  ]
+ },
+ {
+  "file": "ov_cap5.png",
+  "grads": [
+   {
+    "x0": 0,
+    "y0": 1,
+    "x1": 0,
+    "y1": 0,
+    "stops": [
+     [
+      0,
+      "#C6000000"
+     ],
+     [
+      0.35,
+      "#6D000000"
+     ],
+     [
+      0.62,
+      "#00000000"
+     ]
+    ]
+   }
+  ],
+  "rects": [
+   {
+    "x": 96,
+    "y": 928,
+    "w": 8,
+    "h": 56,
+    "color": "#FFF2C14E",
+    "radius": 2
+   }
+  ],
+  "texts": [
+   {
+    "text": "ภาพมุมสูงรอบภูเขา",
+    "x": 126,
+    "y": 926,
+    "size": 54,
+    "weight": "Bold",
+    "font": "Leelawadee UI",
+    "color": "#FFFFFFFF"
+   }
+  ]
+ },
+ {
+  "file": "ov_outro.png",
+  "grads": [
+   {
+    "x0": 0,
+    "y0": 0.5,
+    "x1": 1,
+    "y1": 0.5,
+    "stops": [
+     [
+      0,
+      "#B0000000"
+     ],
+     [
+      0.5,
+      "#8C000000"
+     ],
+     [
+      1,
+      "#B0000000"
+     ]
+    ]
+   },
+   {
+    "x0": 0,
+    "y0": 0,
+    "x1": 0,
+    "y1": 1,
+    "stops": [
+     [
+      0,
+      "#66000000"
+     ],
+     [
+      0.35,
+      "#00000000"
+     ],
+     [
+      0.62,
+      "#00000000"
+     ],
+     [
+      1,
+      "#D0000000"
+     ]
+    ]
+   }
+  ],
+  "rects": [
+   {
+    "x": 936,
+    "y": 356,
+    "w": 48,
+    "h": 5,
+    "color": "#FFF2C14E",
+    "radius": 2
+   }
+  ],
+  "texts": [
+   {
+    "text": "TOUR DER WANG  ·  BASE MAPS",
+    "x": 0,
+    "y": 316,
+    "size": 26,
+    "weight": "SemiBold",
+    "font": "Leelawadee UI",
+    "color": "#FFF2C14E",
+    "width": 1920,
+    "align": "center"
+   },
+   {
+    "text": "อำเภอวังสามหมอ",
+    "x": 0,
+    "y": 386,
+    "size": 112,
+    "weight": "Bold",
+    "font": "Leelawadee UI",
+    "color": "#FFFFFFFF",
+    "width": 1920,
+    "align": "center"
+   },
+   {
+    "text": "จากข้อมูลภูมิสารสนเทศ สู่แผนที่ 3D",
+    "x": 0,
+    "y": 548,
+    "size": 36,
+    "weight": "Normal",
+    "font": "Leelawadee UI",
+    "color": "#FFE8E2D6",
+    "width": 1920,
+    "align": "center"
+   },
+   {
+    "text": "© OpenStreetMap contributors, Overture Maps Foundation",
+    "x": 0,
+    "y": 894,
+    "size": 22,
+    "weight": "Normal",
+    "font": "Leelawadee UI",
+    "color": "#D9FFFFFF",
+    "width": 1920,
+    "align": "center"
+   },
+   {
+    "text": "Contains modified Copernicus Sentinel data 2026 · Copernicus DEM © DLR/Airbus, provided under COPERNICUS by the EU and ESA",
+    "x": 0,
+    "y": 928,
+    "size": 22,
+    "weight": "Normal",
+    "font": "Leelawadee UI",
+    "color": "#D9FFFFFF",
+    "width": 1920,
+    "align": "center"
+   },
+   {
+    "text": "ESA WorldCover 2021  ·  ข้อมูลบางส่วนเป็นค่าสมมติเพื่อการนำเสนอ (อาคาร ต้นไม้ หิน เมฆ)",
+    "x": 0,
+    "y": 962,
+    "size": 22,
+    "weight": "Normal",
+    "font": "Leelawadee UI",
+    "color": "#D9FFFFFF",
+    "width": 1920,
+    "align": "center"
+   }
+  ]
+ }
+]
