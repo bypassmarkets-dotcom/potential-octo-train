@@ -1,6 +1,6 @@
 # BASE_MAPS_BLENDER
 
-Blender project producing 3D map footage of Wang Sam Mo district (Thailand). Real project file, not a mock. Built/tested with **Blender 4.5.18 LTS**.
+Blender project producing 3D map footage of Wang Sam Mo district (Thailand). Real project file, not a mock. Built with **Blender 4.5.18 LTS**; latest validation passed on **Blender 5.3.1** (see `docs/validation_scene.json`). `04_render.py` runs on Windows, and `basemaps_tools.py` reads animation curves in both Blender 4.x and 5.x.
 
 ## Entry point
 Open `BASE_MAPS_BLENDER.blend` and **allow script execution** (drivers and the N-panel UI need it). Controls live on object `CTRL_MASTER`. UI: press N in 3D View → **BASE MAPS** tab.
@@ -23,6 +23,7 @@ Image sequences skip existing frames, so a stopped render can be resumed.
 | 05_validate.py | Reopen saved .blend, run 18 checks → docs/validation_scene.json |
 | 06_export.py | Export terrain + cameras to exports/ |
 | 07_check_exports.py | Re-import every export into empty Blender, compare → docs/validation_exports.json |
+| 08_make_short.py | Plain Python + ffmpeg (`python scripts/08_make_short.py`): cuts the 29 s draft short `renders/SHORT_wang_sam_mo_29s.mp4` from `renders/PREVIEW_all_cameras.mp4` with Thai overlays from `sources/short_overlays/` |
 | basemaps_tools.py | Shared presets/POI/retiming/UI panel, imported by all scripts |
 
 ## Coordinates & scale
@@ -63,4 +64,4 @@ Camera FBX re-imports 1 frame off; `exports/camera_paths.json` is frame-accurate
 ## Data sources / attribution
 Copernicus DEM GLO-30, Sentinel-2 L2A, OSM relation 18934630, ESA WorldCover 2021, Overture Maps 2026-12-16. Required video credit is in README.md; check each source's latest terms before publishing.
 
-No git, no CI, no pre-commit in this repo.
+Hosted on GitHub (`bypassmarkets-dotcom/potential-octo-train`, branch `main`). No CI or pre-commit hooks.
