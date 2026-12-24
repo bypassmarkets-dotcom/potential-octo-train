@@ -2,16 +2,16 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Install Blender 4.5.18 LTS plus Python dependencies, pull public geographic data, rebuild BASE_MAPS_BLENDER.blend from source, and validate all 18 scene checks pass.
+**Goal:** Install Blender (4.5.18 LTS or 5.3.1) plus Python dependencies, pull public geographic data, rebuild BASE_MAPS_BLENDER.blend from source, and validate all 18 scene checks pass.
 
 **Architecture:** Sequential pipeline: Blender install → Python deps → geodata download (01_prepare_geodata.py) → vector prep (02_prepare_vectors.py) → scene build (03_build_scene.py) → validation (05_validate.py). Each step produces artifacts consumed by the next.
 
-**Tech Stack:** Blender 4.5.18 LTS, Python 3, rasterio, pyproj, shapely, scipy, Pillow, numpy, OpenImageIO
+**Tech Stack:** Blender 4.5.18 LTS or 5.3.1, Python 3, rasterio, pyproj, shapely, scipy, Pillow, numpy, OpenImageIO
 
 **Spec:** AGENTS.md design (approved by user via "implement the plan")
 
 ## Global Constraints
-- Blender version: 4.5.18 LTS (tested version only)
+- Blender version: 4.5.18 LTS (version the project was built with) or 5.3.1 (latest validation passed, see `docs/validation_scene.json`); `04_render.py` and `basemaps_tools.py` handle both 4.x and 5.x
 - Python packages: rasterio, pyproj, shapely, scipy, Pillow, numpy, OpenImageIO
 - 03_build_scene.py wipes and overwrites BASE_MAPS_BLENDER.blend
 - data/vdb/ cloud VDBs must remain intact (not packed in .blend)
@@ -19,7 +19,7 @@
 - Reference machine: 1.9 GB RAM, no GPU — FULL LOD0 + clouds OOMs
 
 ## Review Focus
-1. Missing Blender install → blender --version returns 4.5.18
+1. Missing Blender install → blender --version returns 4.5.18 or 5.3.1
 2. Missing Python import → script fails at import statement
 3. Network failure → 01_prepare_geodata.py cannot download Copernicus DEM/Sentinel-2
 4. 03_build_scene.py run twice → second run wipes first build's .blend (expected behavior)
@@ -27,23 +27,23 @@
 
 ---
 
-### Task 1: Install Blender 4.5.18 LTS
+### Task 1: Install Blender 4.5.18 LTS or 5.3.1
 
 **Files:**
 - No files created or modified.
 
 **Interfaces:**
 - Consumes: nothing
-- Produces: `blender` command available on PATH, version 4.5.18
+- Produces: `blender` command available on PATH, version 4.5.18 or 5.3.1
 
-- [ ] **Step 1: Install Blender 4.5.18 LTS**
+- [ ] **Step 1: Install Blender 4.5.18 LTS or 5.3.1**
 
-Download and install Blender 4.5.18 LTS from https://www.blender.org/download/lts/. Ensure `blender` is on PATH.
+Download and install either Blender 4.5.18 LTS from https://www.blender.org/download/lts/ or Blender 5.3.1 from https://www.blender.org/download/. Ensure `blender` is on PATH.
 
 - [ ] **Step 2: Verify Blender version**
 
 Run: `blender --version`
-Expected: output contains "4.5.18"
+Expected: output contains "4.5.18" or "5.3.1"
 
 - [ ] **Step 3: Commit**
 
@@ -193,4 +193,4 @@ No repo code changes; validation JSON is a generated artifact.
 
 Plan complete and saved to `docs/superpowers/plans/2026-12-25-full-pipeline-setup.md`. You said "implement the plan" — I'll proceed with the native execution method (I implement every task myself in this session).
 
-Starting with Task 1: Install Blender 4.5.18 LTS.
+Starting with Task 1: Install Blender 4.5.18 LTS or 5.3.1.
