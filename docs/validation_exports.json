@@ -1,0 +1,56 @@
+[
+ {
+  "check": "terrain_80m.glb",
+  "pass": true,
+  "value": {
+   "vertices": 397081,
+   "size_units": [
+    456.0,
+    552.0,
+    6.094
+   ],
+   "top_m": 668.9,
+   "source_top_m": 668.9,
+   "images": 1
+  }
+ },
+ {
+  "check": "terrain_160m.fbx",
+  "pass": true,
+  "value": {
+   "vertices": 100216,
+   "size_units": [
+    456.0,
+    552.0,
+    6.094
+   ],
+   "top_m": 668.9,
+   "source_top_m": 668.9,
+   "images": 1
+  }
+ },
+ {
+  "check": "terrain_160m.obj",
+  "pass": true,
+  "value": {
+   "vertices": 100216,
+   "size_units": [
+    456.0,
+    552.0,
+    6.094
+   ],
+   "top_m": 668.9,
+   "source_top_m": 668.9,
+   "images": 0
+  }
+ },
+ {
+  "check": "cameras_animated.fbx",
+  "pass": true,
+  "value": {
+   "cameras": 8,
+   "max_position_error_m": 0.003,
+   "frame_offset": 1
+  }
+ }
+]

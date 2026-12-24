@@ -1,0 +1,18 @@
+[out:json][timeout:170];
+(
+rel(18934630);
+rel[boundary=administrative][admin_level=8](16.76,103.27,17.27,103.71);
+way[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|track|road|service|living_street)(_link)?$"](16.76,103.27,17.27,103.71);
+way[waterway](16.76,103.27,17.27,103.71);
+way[natural=water](16.76,103.27,17.27,103.71);rel[natural=water](16.76,103.27,17.27,103.71);
+way[landuse~"^(reservoir|residential|forest)$"](16.76,103.27,17.27,103.71);
+way[boundary~"^(national_park|protected_area)$"](16.76,103.27,17.27,103.71);rel[boundary~"^(national_park|protected_area)$"](16.76,103.27,17.27,103.71);
+node[place](16.76,103.27,17.27,103.71);
+node[natural~"^(peak|cave_entrance|cliff|spring)$"](16.76,103.27,17.27,103.71);
+node[waterway=waterfall](16.76,103.27,17.27,103.71);
+nwr[tourism](16.76,103.27,17.27,103.71);nwr[historic](16.76,103.27,17.27,103.71);
+nwr[amenity~"^(place_of_worship|hospital|clinic|school|townhall|police|post_office|marketplace|fuel|bus_station)$"](16.76,103.27,17.27,103.71);
+nwr[office=government](16.76,103.27,17.27,103.71);
+way[building](16.76,103.27,17.27,103.71);
+);
+out body geom;

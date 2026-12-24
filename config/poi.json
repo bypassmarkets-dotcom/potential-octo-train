@@ -1,0 +1,442 @@
+[
+ {
+  "id": "POI_town_493891723",
+  "osm": "node/493891723",
+  "kind": "town",
+  "name": "วังสามหมอ",
+  "name_en": "Wang Sam Mo",
+  "lon": 103.4373297,
+  "lat": 16.9495029,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 204.3,
+  "ele_osm": null,
+  "local": [
+   -59.57404539143084,
+   -74.09554400512484,
+   2.042980041503906
+  ],
+  "label": "textures/labels/POI_town_493891723.png",
+  "aspect": 2.568421052631579
+ },
+ {
+  "id": "POI_hospital_7856667583",
+  "osm": "node/7856667583",
+  "kind": "hospital",
+  "name": "โรงพยาบาลวังสามหมอ",
+  "name_en": "Wang Sam Mo Hospital",
+  "lon": 103.432095,
+  "lat": 16.9486352,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 202.8,
+  "ele_osm": null,
+  "local": [
+   -65.15691984453937,
+   -75.01131821035175,
+   2.02753173828125
+  ],
+  "label": "textures/labels/POI_hospital_7856667583.png",
+  "aspect": 4.989473684210527
+ },
+ {
+  "id": "POI_tambon_9599457629",
+  "osm": "node/9599457629",
+  "kind": "tambon",
+  "name": "ดงสมบูรณ์",
+  "name_en": "Dong Sombun",
+  "lon": 103.3884174,
+  "lat": 16.8691166,
+  "approx": false,
+  "inside_district": false,
+  "elev_dem_m": 182.1,
+  "ele_osm": null,
+  "local": [
+   -112.39645573740418,
+   -162.6307222883799,
+   1.8212174987792968
+  ],
+  "label": "textures/labels/POI_tambon_9599457629.png",
+  "aspect": 2.5157894736842104
+ },
+ {
+  "id": "POI_tambon_9605307050",
+  "osm": "node/9605307050",
+  "kind": "tambon",
+  "name": "หนองหญ้าไซ",
+  "name_en": "Nong Ya Sai",
+  "lon": 103.3397594,
+  "lat": 16.9529724,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 190.1,
+  "ele_osm": null,
+  "local": [
+   -163.46071088111145,
+   -69.40378802728607,
+   1.900965118408203
+  ],
+  "label": "textures/labels/POI_tambon_9605307050.png",
+  "aspect": 2.905263157894737
+ },
+ {
+  "id": "POI_tambon_9605307051",
+  "osm": "node/9605307051",
+  "kind": "tambon",
+  "name": "บะยาว",
+  "name_en": "Ba Yao",
+  "lon": 103.3910937,
+  "lat": 17.1302805,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 306.9,
+  "ele_osm": null,
+  "local": [
+   -107.17145675853477,
+   126.3536441028188,
+   3.069296875
+  ],
+  "label": "textures/labels/POI_tambon_9605307051.png",
+  "aspect": 1.605263157894737
+ },
+ {
+  "id": "POI_tambon_9605307052",
+  "osm": "node/9605307052",
+  "kind": "tambon",
+  "name": "ผาสุก",
+  "name_en": "Phasuk",
+  "lon": 103.4791989,
+  "lat": 17.2031616,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 289.1,
+  "ele_osm": null,
+  "local": [
+   -12.79338863820769,
+   206.24895550430986,
+   2.891312561035156
+  ],
+  "label": "textures/labels/POI_tambon_9605307052.png",
+  "aspect": 1.5105263157894737
+ },
+ {
+  "id": "POI_tambon_9605307053",
+  "osm": "node/9605307053",
+  "kind": "tambon",
+  "name": "ลำพันชาด",
+  "name_en": "Lam Phan Chat",
+  "lon": 103.4710451,
+  "lat": 16.9472211,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 171.1,
+  "ele_osm": null,
+  "local": [
+   -23.685411698149984,
+   -76.90302281148732,
+   1.710727996826172
+  ],
+  "label": "textures/labels/POI_tambon_9605307053.png",
+  "aspect": 2.3263157894736843
+ },
+ {
+  "id": "POI_viewpoint_11532845369",
+  "osm": "node/11532845369",
+  "kind": "viewpoint",
+  "name": "ผาดงก่อ",
+  "name_en": "Pha Dong Ko",
+  "lon": 103.4581766,
+  "lat": 17.2566044,
+  "approx": false,
+  "inside_district": false,
+  "elev_dem_m": 609.6,
+  "ele_osm": null,
+  "local": [
+   -34.681073321448636,
+   265.5659458315768,
+   6.0958709716796875
+  ],
+  "label": "textures/labels/POI_viewpoint_11532845369.png",
+  "aspect": 2.0631578947368423
+ },
+ {
+  "id": "POI_heritage_11591914549",
+  "osm": "node/11591914549",
+  "kind": "heritage",
+  "name": "ภาพเขียนก่อนประวัติศาสตร์ผาผักหวาน",
+  "name_en": "Prehistoric Petroglyphs at Pha Phak Wan",
+  "lon": 103.4413347,
+  "lat": 17.2457959,
+  "approx": false,
+  "inside_district": false,
+  "elev_dem_m": 292.7,
+  "ele_osm": null,
+  "local": [
+   -52.68551911232876,
+   253.74884867887246,
+   2.927215576171875
+  ],
+  "label": "textures/labels/POI_heritage_11591914549.png",
+  "aspect": 8.278947368421052
+ },
+ {
+  "id": "POI_peak_13324041150",
+  "osm": "node/13324041150",
+  "kind": "peak",
+  "name": "Phu Ang So",
+  "name_en": "Phu Ang So",
+  "lon": 103.592361,
+  "lat": 17.1727607,
+  "approx": false,
+  "inside_district": false,
+  "elev_dem_m": 669.0,
+  "ele_osm": "673",
+  "local": [
+   107.31786146955041,
+   171.69901929977118,
+   6.689976806640625
+  ],
+  "label": "textures/labels/POI_peak_13324041150.png",
+  "aspect": 2.8684210526315788
+ },
+ {
+  "id": "POI_peak_13324041152",
+  "osm": "node/13324041152",
+  "kind": "peak",
+  "name": "Phu Wong",
+  "name_en": "Phu Wong",
+  "lon": 103.5366941,
+  "lat": 17.1824826,
+  "approx": false,
+  "inside_district": false,
+  "elev_dem_m": 350.1,
+  "ele_osm": "353",
+  "local": [
+   48.18448115836131,
+   182.8950897897035,
+   3.5005072021484374
+  ],
+  "label": "textures/labels/POI_peak_13324041152.png",
+  "aspect": 2.5842105263157893
+ },
+ {
+  "id": "POI_peak_13324041153",
+  "osm": "node/13324041153",
+  "kind": "peak",
+  "name": "Phu Lop Wai",
+  "name_en": "Phu Lop Wai",
+  "lon": 103.5847447,
+  "lat": 17.195953,
+  "approx": false,
+  "inside_district": false,
+  "elev_dem_m": 510.6,
+  "ele_osm": "517",
+  "local": [
+   99.40357187565998,
+   197.4214088197099,
+   5.106016235351563
+  ],
+  "label": "textures/labels/POI_peak_13324041153.png",
+  "aspect": 3.0894736842105264
+ },
+ {
+  "id": "POI_peak_13324041154",
+  "osm": "node/13324041154",
+  "kind": "peak",
+  "name": "Phu Kamphra",
+  "name_en": "Phu Kamphra",
+  "lon": 103.5591885,
+  "lat": 17.1224264,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 291.1,
+  "ele_osm": "292",
+  "local": [
+   71.61838688366115,
+   116.26027985781897,
+   2.9110137939453127
+  ],
+  "label": "textures/labels/POI_peak_13324041154.png",
+  "aspect": 3.363157894736842
+ },
+ {
+  "id": "POI_peak_13324041155",
+  "osm": "node/13324041155",
+  "kind": "peak",
+  "name": "Phu Nang Aen",
+  "name_en": "Phu Nang Aen",
+  "lon": 103.5326762,
+  "lat": 17.068226,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 238.9,
+  "ele_osm": "235",
+  "local": [
+   42.95704668059363,
+   56.494974918621594,
+   2.3885260009765625
+  ],
+  "label": "textures/labels/POI_peak_13324041155.png",
+  "aspect": 3.473684210526316
+ },
+ {
+  "id": "POI_peak_13324041156",
+  "osm": "node/13324041156",
+  "kind": "peak",
+  "name": "Phu Man",
+  "name_en": "Phu Man",
+  "lon": 103.560543,
+  "lat": 17.0758092,
+  "approx": false,
+  "inside_district": false,
+  "elev_dem_m": 285.5,
+  "ele_osm": "290",
+  "local": [
+   72.67847106152331,
+   64.66528228539508,
+   2.8554254150390626
+  ],
+  "label": "textures/labels/POI_peak_13324041156.png",
+  "aspect": 2.2578947368421054
+ },
+ {
+  "id": "POI_peak_13324041157",
+  "osm": "node/13324041157",
+  "kind": "peak",
+  "name": "Phu Aet",
+  "name_en": "Phu Aet",
+  "lon": 103.5401532,
+  "lat": 17.0587198,
+  "approx": false,
+  "inside_district": false,
+  "elev_dem_m": 239.3,
+  "ele_osm": "242",
+  "local": [
+   50.83642335297132,
+   45.916152302070984,
+   2.3929632568359374
+  ],
+  "label": "textures/labels/POI_peak_13324041157.png",
+  "aspect": 2.0842105263157893
+ },
+ {
+  "id": "POI_peak_13324041158",
+  "osm": "node/13324041158",
+  "kind": "peak",
+  "name": "Phu Pha Daeng",
+  "name_en": "Phu Pha Daeng",
+  "lon": 103.6645054,
+  "lat": 17.0544726,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 630.9,
+  "ele_osm": "636",
+  "local": [
+   183.16034794564825,
+   40.269264956708064,
+   6.309096069335937
+  ],
+  "label": "textures/labels/POI_peak_13324041158.png",
+  "aspect": 3.7157894736842105
+ },
+ {
+  "id": "POI_peak_13324041159",
+  "osm": "node/13324041159",
+  "kind": "peak",
+  "name": "Phu San Ta Saeng",
+  "name_en": "Phu San Ta Saeng",
+  "lon": 103.6589557,
+  "lat": 17.029434,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 651.3,
+  "ele_osm": "661",
+  "local": [
+   177.06335240407498,
+   12.604345997567288,
+   6.513397827148437
+  ],
+  "label": "textures/labels/POI_peak_13324041159.png",
+  "aspect": 4.294736842105263
+ },
+ {
+  "id": "POI_peak_13324139142",
+  "osm": "node/13324139142",
+  "kind": "peak",
+  "name": "Phu Pha Lek",
+  "name_en": "Phu Pha Lek",
+  "lon": 103.4588895,
+  "lat": 17.2571023,
+  "approx": false,
+  "inside_district": false,
+  "elev_dem_m": 615.2,
+  "ele_osm": "619",
+  "local": [
+   -33.91865464884846,
+   266.1108756822837,
+   6.151959838867188
+  ],
+  "label": "textures/labels/POI_peak_13324139142.png",
+  "aspect": 3.0789473684210527
+ },
+ {
+  "id": "POI_tambon_13992024937",
+  "osm": "node/13992024937",
+  "kind": "tambon",
+  "name": "คำโคกสูง",
+  "name_en": "Kham Khok Sung",
+  "lon": 103.4343888,
+  "lat": 16.8892737,
+  "approx": false,
+  "inside_district": true,
+  "elev_dem_m": 186.5,
+  "ele_osm": null,
+  "local": [
+   -63.23639283331402,
+   -140.71943592745578,
+   1.8651051330566406
+  ],
+  "label": "textures/labels/POI_tambon_13992024937.png",
+  "aspect": 2.221052631578947
+ },
+ {
+  "id": "POI_park_941417703",
+  "osm": "way/941417703",
+  "kind": "park",
+  "name": "วนอุทยานวังสามหมอ",
+  "name_en": "Wang Sam Mo Forest Park",
+  "lon": 103.49930585,
+  "lat": 17.05552795,
+  "approx": true,
+  "inside_district": true,
+  "elev_dem_m": 234.2,
+  "ele_osm": null,
+  "local": [
+   7.331508383119944,
+   42.71372788160341,
+   2.341942138671875
+  ],
+  "label": "textures/labels/POI_park_941417703.png",
+  "aspect": 4.5473684210526315
+ },
+ {
+  "id": "POI_park_6011591",
+  "osm": "relation/6011591",
+  "kind": "park",
+  "name": "อุทยานแห่งชาติภูผาเหล็ก",
+  "name_en": "Phu Pha Lek National Park",
+  "lon": 103.6282603,
+  "lat": 17.05442465,
+  "approx": true,
+  "inside_district": false,
+  "elev_dem_m": 527.1,
+  "ele_osm": null,
+  "local": [
+   144.58170601444553,
+   40.48355826605111,
+   5.2710498046875
+  ],
+  "label": "textures/labels/POI_park_6011591.png",
+  "aspect": 5.368421052631579
+ }
+]

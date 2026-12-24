@@ -1,0 +1,10 @@
+# Blender backups
+*.blend1
+*.blend2
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Per-camera render output folders (root renders/ deliverables stay tracked)
+renders/*/

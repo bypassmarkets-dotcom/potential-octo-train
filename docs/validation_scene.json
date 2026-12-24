@@ -1,0 +1,181 @@
+{
+ "blender": "5.3.1",
+ "checks": [
+  {
+   "check": "15 collections",
+   "pass": true,
+   "value": [
+    "00_SCENE_MASTER",
+    "01_GEO_REFERENCE",
+    "02_TERRAIN_MESH",
+    "03_MOUNTAIN_SYSTEM",
+    "04_FOREST_SYSTEM",
+    "05_WATER_SYSTEM",
+    "06_ROAD_NETWORK",
+    "07_URBAN_SETTLEMENT",
+    "08_POI_LANDMARKS",
+    "09_ATMOSPHERE_CLOUDS",
+    "10_LIGHTING_SYSTEM",
+    "11_CAMERA_RIGS",
+    "12_ANIMATION_CONTROLS",
+    "13_VIDEO_OUTPUT",
+    "14_ASSET_LIBRARY"
+   ]
+  },
+  {
+   "check": "LOD0 mesh equals source DEM",
+   "pass": true,
+   "value": {
+    "max_error_m": 3e-05,
+    "vertices": 1580761,
+    "finite": true
+   }
+  },
+  {
+   "check": "LOD1 mesh equals source DEM",
+   "pass": true,
+   "value": {
+    "max_error_m": 3e-05,
+    "vertices": 397081,
+    "finite": true
+   }
+  },
+  {
+   "check": "LOD2 mesh equals source DEM",
+   "pass": true,
+   "value": {
+    "max_error_m": 3e-05,
+    "vertices": 100216,
+    "finite": true
+   }
+  },
+  {
+   "check": "lon/lat to scene conversion vs PROJ",
+   "pass": true,
+   "value": {
+    "max_error_m": 0.0
+   }
+  },
+  {
+   "check": "missing image files or packed",
+   "pass": true,
+   "value": 29
+  },
+  {
+   "check": "cloud VDB files found",
+   "pass": true,
+   "value": 3
+  },
+  {
+   "check": "drivers valid",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "packed data / objects",
+   "pass": true,
+   "value": {
+    "objects": 120,
+    "materials": 35
+   }
+  },
+  {
+   "check": "CAMERA_01_AerialOverview smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": null,
+    "max_speed_BU_per_frame": 1.099,
+    "max_speed_change": 0.0137,
+    "max_turn_deg_per_frame": 0.056,
+    "max_turn_change_deg": 0.056
+   }
+  },
+  {
+   "check": "CAMERA_02_HighAltitudeFlyover smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 7970,
+    "max_speed_BU_per_frame": 1.813,
+    "max_speed_change": 0.0223,
+    "max_turn_deg_per_frame": 0.079,
+    "max_turn_change_deg": 0.056
+   }
+  },
+  {
+   "check": "CAMERA_03_MountainDescent smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 1417,
+    "max_speed_BU_per_frame": 0.576,
+    "max_speed_change": 0.0073,
+    "max_turn_deg_per_frame": 0.623,
+    "max_turn_change_deg": 0.0232
+   }
+  },
+  {
+   "check": "CAMERA_04_RiverTracking smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 563,
+    "max_speed_BU_per_frame": 1.008,
+    "max_speed_change": 0.0124,
+    "max_turn_deg_per_frame": 1.0,
+    "max_turn_change_deg": 0.18
+   }
+  },
+  {
+   "check": "CAMERA_05_RoadFollowing smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 430,
+    "max_speed_BU_per_frame": 0.764,
+    "max_speed_change": 0.0094,
+    "max_turn_deg_per_frame": 1.422,
+    "max_turn_change_deg": 0.2225
+   }
+  },
+  {
+   "check": "CAMERA_06_LocationReveal smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 512,
+    "max_speed_BU_per_frame": 0.189,
+    "max_speed_change": 0.0024,
+    "max_turn_deg_per_frame": 0.206,
+    "max_turn_change_deg": 0.0396
+   }
+  },
+  {
+   "check": "CAMERA_07_CinematicOrbit smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 1294,
+    "max_speed_BU_per_frame": 0.645,
+    "max_speed_change": 0.0079,
+    "max_turn_deg_per_frame": 0.76,
+    "max_turn_change_deg": 0.0145
+   }
+  },
+  {
+   "check": "CAMERA_08_GroundToAerial smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 92,
+    "max_speed_BU_per_frame": 0.317,
+    "max_speed_change": 0.0039,
+    "max_turn_deg_per_frame": 0.28,
+    "max_turn_change_deg": 0.056
+   }
+  },
+  {
+   "check": "clouds clear of all cameras",
+   "pass": true,
+   "value": {
+    "min_clearance_BU": 31.4,
+    "closest": "CLOUD_09 CAMERA_03_MountainDescent",
+    "clouds": 14
+   }
+  }
+ ],
+ "all_pass": true
+}
