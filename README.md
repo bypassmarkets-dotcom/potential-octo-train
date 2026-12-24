@@ -94,14 +94,25 @@ ffmpeg -framerate 30 -i CAMERA_06_LocationReveal_%04d.png -c:v libx264 -crf 16 -
 |---|---|
 | 01_prepare_geodata.py, 02_prepare_vectors.py | เตรียมข้อมูล ใช้ Python ปกติกับ rasterio, pyproj, shapely, scipy, Pillow |
 | 03_build_scene.py | สร้าง .blend ใหม่ทั้งไฟล์ **เขียนทับงานที่แก้ด้วยมือ** |
-| 04_render.py | เรนเดอร์ (รองรับ Windows และ Blender 5.3 แล้ว) |
+| 04_render.py | เรนเดอร์ (รองรับ Windows และ Blender 5.3 แล้ว) ใช้ GPU ได้ด้วย `--device OPTIX` หรือ `CUDA` |
 | 05_validate.py | เปิดไฟล์ที่บันทึกแล้วและตรวจฉาก |
 | 06_export.py, 07_check_exports.py | ส่งออก และนำกลับเข้าเพื่อตรวจ |
-| 08_make_short.py | ตัดต่อวิดีโอสั้นจาก footage ที่มีอยู่ + ข้อความไทยใน `sources/short_overlays/` (ต้องมี ffmpeg) |
+| 08_make_short.py | ตัดต่อวิดีโอสั้น 9:16 (ค่าเริ่มต้น) หรือ 16:9 จาก footage ที่มีอยู่ หรือจากเฟรม FINAL + ข้อความไทยใน `sources/short_overlays/` (ต้องมี ffmpeg) |
 
 ## วิดีโอสั้น
 
-`renders/SHORT_wang_sam_mo_29s.mp4` — 29 วินาที 1920x1080 24 FPS H.264 ไม่มีเสียง เป็นฉบับร่างตัดต่อจาก `renders/PREVIEW_all_cameras.mp4` (960x540) พร้อมหัวเรื่อง คำบรรยายไทย และเครดิตแหล่งข้อมูลท้ายคลิป สร้างซ้ำได้ด้วย `python scripts/08_make_short.py` หากต้องการภาพ FINAL ระดับเต็มต้องเรนเดอร์ใหม่บนเครื่องที่มี GPU/RAM พอ หรือใช้ cloud render
+`renders/SHORT_wang_sam_mo_29s_9x16.mp4` — 29 วินาที แนวตั้ง 1080x1920 24 FPS H.264 ไม่มีเสียง เป็นฉบับร่างจาก `renders/PREVIEW_all_cameras.mp4` (960x540) โดยตัดกรอบ 9:16 ที่เลื่อนตามจุดเด่นของแต่ละช็อต แล้วขยายขึ้น ข้อความไทยวางใน safe zone ของ TikTok/Reels/Shorts และใช้ฟอนต์ IBM Plex Sans Thai ใน repo
+
+```
+python scripts/08_make_short.py                     # 9:16 ฉบับร่างจาก PREVIEW
+python scripts/08_make_short.py --fit blur          # 9:16 แสดงภาพ 16:9 เต็มกรอบบนพื้นหลังเบลอ
+python scripts/08_make_short.py --format landscape  # 16:9 เดิม -> renders/SHORT_wang_sam_mo_29s.mp4
+python scripts/08_make_short.py --source final --frames-root DIR   # 9:16 จากเฟรม VERTICAL FINAL
+```
+
+ข้อความ 9:16 อยู่ใน `sources/short_overlays/vertical/` สร้างใหม่ได้ด้วย `python sources/short_overlays/make_vertical_overlays.py` (ต้องใช้ Pillow ที่มี libraqm)
+
+ภาพ FINAL: เปิด `colab/render_short_colab.ipynb` ใน Google Colab (runtime GPU) notebook จะติดตั้ง Blender 4.5.18 LTS หรือ 5.3.1 เรนเดอร์เฉพาะ 696 เฟรมที่วิดีโอสั้นใช้ลง Google Drive (ทำต่อได้เมื่อ session หลุด) แล้วประกอบเป็น `SHORT_wang_sam_mo_29s_9x16_FINAL.mp4`
 
 ## ไฟล์ส่งออก
 

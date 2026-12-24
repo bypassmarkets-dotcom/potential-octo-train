@@ -9,7 +9,7 @@ Open `BASE_MAPS_BLENDER.blend` and **allow script execution** (drivers and the N
 ```
 blender -b BASE_MAPS_BLENDER.blend -P scripts/04_render.py -- --shot 6 --format VERTICAL --quality FINAL --kind PNG
 ```
-`--shot` (1–8) is required. Common options: `--format VERTICAL|LANDSCAPE`, `--quality PREVIEW|DRAFT|FINAL`, `--kind PNG|EXR|MP4`, `--fps 24|30|60`, `--start/--end/--step` (frames counted inside the shot from 1), `--light MORNING|MIDDAY|GOLDEN_HOUR`, `--alpha` (transparent background), `--no-clouds`, `--set key=value` (override CTRL_MASTER for this run only), `--strips N` (split each frame into N horizontal strips to save RAM, PNG/EXR only), `--out DIR`.
+`--shot` (1–8) is required. Common options: `--format VERTICAL|LANDSCAPE`, `--quality PREVIEW|DRAFT|FINAL`, `--kind PNG|EXR|MP4`, `--fps 24|30|60`, `--start/--end/--step` (frames counted inside the shot from 1), `--light MORNING|MIDDAY|GOLDEN_HOUR`, `--alpha` (transparent background), `--no-clouds`, `--set key=value` (override CTRL_MASTER for this run only), `--strips N` (split each frame into N horizontal strips to save RAM, PNG/EXR only), `--device CPU|OPTIX|CUDA|HIP|METAL|ONEAPI` (GPU render; default CPU), `--out DIR`.
 
 Image sequences skip existing frames, so a stopped render can be resumed.
 
@@ -23,8 +23,11 @@ Image sequences skip existing frames, so a stopped render can be resumed.
 | 05_validate.py | Reopen saved .blend, run 18 checks → docs/validation_scene.json |
 | 06_export.py | Export terrain + cameras to exports/ |
 | 07_check_exports.py | Re-import every export into empty Blender, compare → docs/validation_exports.json |
-| 08_make_short.py | Plain Python + ffmpeg (`python scripts/08_make_short.py`): cuts the 29 s draft short `renders/SHORT_wang_sam_mo_29s.mp4` from `renders/PREVIEW_all_cameras.mp4` with Thai overlays from `sources/short_overlays/` |
+| 08_make_short.py | Plain Python + ffmpeg (`python scripts/08_make_short.py`): cuts the 29 s short. Default 9:16 `renders/SHORT_wang_sam_mo_29s_9x16.mp4` from `renders/PREVIEW_all_cameras.mp4` (panning crop; `--fit blur` alternative); `--format landscape` keeps the 16:9 `renders/SHORT_wang_sam_mo_29s.mp4`; `--source final --frames-root DIR` uses VERTICAL PNG renders; `--plan` prints the frames needed. Overlays: `sources/short_overlays/` (16:9) and `sources/short_overlays/vertical/` (9:16, from `make_vertical_overlays.py`) |
 | basemaps_tools.py | Shared presets/POI/retiming/UI panel, imported by all scripts |
+
+## Cloud render (Google Colab)
+`colab/render_short_colab.ipynb`: GPU runtime, installs Blender 4.5.18 or 5.3.1, renders only the 696 frames the short uses (VERTICAL, `--fps 24`, `--device OPTIX`) to Google Drive (resumable), then runs `08_make_short.py --source final`.
 
 ## Coordinates & scale
 - EPSG:32648 (UTM 48N), 1 BU = 100 m, +Y = grid north
