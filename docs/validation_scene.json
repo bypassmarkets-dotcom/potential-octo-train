@@ -59,7 +59,7 @@
   {
    "check": "missing image files or packed",
    "pass": true,
-   "value": 29
+   "value": 30
   },
   {
    "check": "cloud VDB files found",
@@ -75,7 +75,7 @@
    "check": "packed data / objects",
    "pass": true,
    "value": {
-    "objects": 120,
+    "objects": 135,
     "materials": 35
    }
   },
@@ -168,10 +168,87 @@
    }
   },
   {
+   "check": "PRESET_01_ORBIT_VIEW smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 2983,
+    "max_speed_BU_per_frame": 1.183,
+    "max_speed_change": 0.0,
+    "max_turn_deg_per_frame": 1.506,
+    "max_turn_change_deg": 0.0005
+   }
+  },
+  {
+   "check": "PRESET_02_TOP_DOWN smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 7672,
+    "max_speed_BU_per_frame": 0.0,
+    "max_speed_change": 0.0,
+    "max_turn_deg_per_frame": 0.0,
+    "max_turn_change_deg": 0.0
+   }
+  },
+  {
+   "check": "PRESET_03_TERRAIN_FLYOVER smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 205,
+    "max_speed_BU_per_frame": 1.713,
+    "max_speed_change": 0.0013,
+    "max_turn_deg_per_frame": 0.306,
+    "max_turn_change_deg": 0.0936
+   }
+  },
+  {
+   "check": "PRESET_04_CITY_APPROACH smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 143,
+    "max_speed_BU_per_frame": 0.125,
+    "max_speed_change": 0.014,
+    "max_turn_deg_per_frame": 0.181,
+    "max_turn_change_deg": 0.1813
+   }
+  },
+  {
+   "check": "PRESET_05_ROAD_FOLLOW smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 123,
+    "max_speed_BU_per_frame": 0.853,
+    "max_speed_change": 0.0006,
+    "max_turn_deg_per_frame": 2.126,
+    "max_turn_change_deg": 0.1454
+   }
+  },
+  {
+   "check": "PRESET_06_REGION_REVEAL smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 11701,
+    "max_speed_BU_per_frame": 2.053,
+    "max_speed_change": 0.0341,
+    "max_turn_deg_per_frame": 0.088,
+    "max_turn_change_deg": 0.056
+   }
+  },
+  {
+   "check": "PRESET_07_LOCATION_ZOOM smooth and above ground",
+   "pass": true,
+   "value": {
+    "min_clearance_m": 62,
+    "max_speed_BU_per_frame": 0.382,
+    "max_speed_change": 0.0063,
+    "max_turn_deg_per_frame": 0.779,
+    "max_turn_change_deg": 0.0969
+   }
+  },
+  {
    "check": "clouds clear of all cameras",
    "pass": true,
    "value": {
-    "min_clearance_BU": 31.4,
+    "min_clearance_BU": 29.4,
     "closest": "CLOUD_09 CAMERA_03_MountainDescent",
     "clouds": 14
    }

@@ -1,0 +1,28 @@
+{
+  "_comment": "Named presets read by scripts/04_render.py (--preset) and scripts/09_add_presets.py (camera presets). Camera motion lives in 09_add_presets.py; this file holds names, lens and descriptions.",
+  "output_presets": {
+    "VERTICAL_DOCUMENTARY": {
+      "format": "VERTICAL",
+      "fps": 30,
+      "resolution": [1080, 1920],
+      "aspect": "9:16",
+      "use": "vertical documentary, Reels / TikTok / Shorts"
+    },
+    "CINEMATIC_LANDSCAPE": {
+      "format": "LANDSCAPE",
+      "fps": 30,
+      "resolution": [1920, 1080],
+      "aspect": "16:9",
+      "use": "cinematic landscape, YouTube / TV"
+    }
+  },
+  "camera_presets": [
+    {"label": "ORBIT_VIEW", "lens": 32, "description": "Aerial orbit, 360 degrees around the district centre."},
+    {"label": "TOP_DOWN", "lens": 0, "description": "Orthographic top-down view over Wang Sam Mo town. Static."},
+    {"label": "TERRAIN_FLYOVER", "lens": 28, "description": "Low-altitude flight west to east across the district, 250 m above ground."},
+    {"label": "CITY_APPROACH", "lens": 35, "description": "Camera closes in on Wang Sam Mo town from the south-west."},
+    {"label": "ROAD_FOLLOW", "lens": 26, "description": "Follows the primary road (ROAD_Primary_OSM) at 90 m above ground."},
+    {"label": "REGION_REVEAL", "lens": 24, "description": "High-altitude reveal of the wider region, drifting toward the district."},
+    {"label": "LOCATION_ZOOM", "lens": 35, "description": "Smooth dolly-in from 4.5 km out to 60 m above Wang Sam Mo town."}
+  ]
+}

@@ -2,15 +2,15 @@
 import bpy,math,json,os
 FORMATS={'VERTICAL':(1080,1920),'LANDSCAPE':(1920,1080)}
 QUALITY={'PREVIEW':dict(pct=25,spp=12,lod=1),'DRAFT':dict(pct=50,spp=24,lod=0),'FINAL':dict(pct=100,spp=96,lod=0)}
-LIGHTING={'MORNING':dict(sun_elevation_deg=24.,sun_azimuth_deg=128.,sun_strength=5.6,sky_strength=.085,haze_visibility_km=120.),
- 'MIDDAY':dict(sun_elevation_deg=49.,sun_azimuth_deg=178.,sun_strength=5.2,sky_strength=.08,haze_visibility_km=150.),
- 'GOLDEN_HOUR':dict(sun_elevation_deg=9.,sun_azimuth_deg=243.,sun_strength=5.2,sky_strength=.13,haze_visibility_km=80.)}
+LIGHTING={'MORNING':dict(sun_elevation_deg=26.,sun_azimuth_deg=120.,sun_strength=8.0,sky_strength=.05,haze_visibility_km=160.),
+ 'MIDDAY':dict(sun_elevation_deg=48.,sun_azimuth_deg=175.,sun_strength=7.4,sky_strength=.055,haze_visibility_km=190.),
+ 'GOLDEN_HOUR':dict(sun_elevation_deg=9.,sun_azimuth_deg=248.,sun_strength=8.4,sky_strength=.075,haze_visibility_km=110.)}
 def ctrl(): return bpy.data.objects['CTRL_MASTER']
 def apply_format(s,name): s.render.resolution_x,s.render.resolution_y=FORMATS[name];s.render.pixel_aspect_x=s.render.pixel_aspect_y=1
 def apply_quality(s,name):
     q=QUALITY[name];r=s.render;c=s.cycles;r.engine='CYCLES';c.device='CPU' if bpy.app.background else c.device;r.resolution_percentage=q['pct'];c.samples=q['spp'];c.use_adaptive_sampling=True;c.adaptive_threshold=.03 if name!='FINAL' else .012
     c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_prefilter='FAST';c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=0;c.volume_bounces=4;c.transparent_max_bounces=16;c.volume_max_steps=256;c.caustics_reflective=c.caustics_refractive=False;c.use_auto_tile=True;c.tile_size=1024;r.use_persistent_data=False;ctrl()['terrain_lod']=q['lod'];ctrl().update_tag()
-def apply_look(s): v=s.view_settings;v.view_transform='AgX';v.look='AgX - High Contrast';v.exposure=.35;v.gamma=1.
+def apply_look(s): v=s.view_settings;v.view_transform='AgX';v.look='AgX - Very High Contrast';v.exposure=-.15;v.gamma=1.
 def apply_lighting(name):
     for k,v in LIGHTING[name].items(): ctrl()[k]=v
     ctrl().update_tag()

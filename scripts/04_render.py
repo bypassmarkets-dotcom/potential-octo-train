@@ -6,8 +6,11 @@ try: import resource
 except ImportError: resource=None  # Windows has no resource module; peak memory is reported as -1
 def peak_mb(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//1024 if resource else -1
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,R+'/scripts');import basemaps_tools as bt
-a=argparse.ArgumentParser();g=a.add_argument;g('--shot',type=int,default=1);g('--format',default='LANDSCAPE',choices=bt.FORMATS);g('--quality',default='PREVIEW',choices=bt.QUALITY);g('--kind',default='PNG',choices=['PNG','EXR','MP4']);g('--fps',type=int,default=30);g('--start',type=int);g('--end',type=int);g('--step',type=int,default=1);g('--light',choices=bt.LIGHTING);g('--spp',type=int);g('--pct',type=int);g('--alpha',action='store_true');g('--no-clouds',action='store_true');g('--set',action='append',default=[]);g('--persistent',action='store_true',help='keep static data between frames: faster, more RAM');g('--out');g('--strips',type=int,default=1,help='split each frame into N horizontal strips to save RAM (PNG/EXR only)')
-a=a.parse_args(sys.argv[sys.argv.index('--')+1:]);s=bpy.context.scene;bt.set_fps(s,a.fps);bt.apply_format(s,a.format);bt.apply_quality(s,a.quality)
+import json;PRE=json.load(open(R+'/presets/production_presets.json',encoding='utf-8'))
+a=argparse.ArgumentParser();g=a.add_argument;g('--preset',choices=list(PRE['output_presets']),help='named output preset (VERTICAL_DOCUMENTARY / CINEMATIC_LANDSCAPE): sets --format and --fps');g('--shot',type=int,default=1);g('--format',default='LANDSCAPE',choices=bt.FORMATS);g('--quality',default='PREVIEW',choices=bt.QUALITY);g('--kind',default='PNG',choices=['PNG','EXR','MP4']);g('--fps',type=int,default=30);g('--start',type=int);g('--end',type=int);g('--step',type=int,default=1);g('--light',choices=bt.LIGHTING);g('--spp',type=int);g('--pct',type=int);g('--alpha',action='store_true');g('--no-clouds',action='store_true');g('--set',action='append',default=[]);g('--persistent',action='store_true',help='keep static data between frames: faster, more RAM');g('--out');g('--strips',type=int,default=1,help='split each frame into N horizontal strips to save RAM (PNG/EXR only)')
+a=a.parse_args(sys.argv[sys.argv.index('--')+1:])
+if a.preset: p=PRE['output_presets'][a.preset];a.format,a.fps=p['format'],p['fps']
+s=bpy.context.scene;bt.set_fps(s,a.fps);bt.apply_format(s,a.format);bt.apply_quality(s,a.quality)
 def render_still(p):
     """One frame. With --strips N every strip is rendered and denoised alone with a 24 px overlap, then joined."""
     r=s.render

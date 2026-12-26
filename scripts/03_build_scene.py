@@ -21,11 +21,12 @@ def empty(name,col,kind='PLAIN_AXES',size=5,parent=None):
     o=add(name,None,col,parent);o.empty_display_type=kind;o.empty_display_size=size;return o
 CTRL=empty('CTRL_MASTER','00','CIRCLE',40)
 P={'vertical_exaggeration':(1.6,1,5,'Display-only Z scale. Source elevation is untouched'),'terrain_lod':(0,0,2,'0=40 m, 1=80 m, 2=160 m'),
- 'sun_elevation_deg':(24.,2,90,''),'sun_azimuth_deg':(128.,0,360,'Clockwise from grid north'),'sun_strength':(5.6,0,20,''),'sky_strength':(.085,0,1,''),
- 'haze_visibility_km':(120.,5,400,'Distance where haze reaches 63%'),'haze_amount':(1.,0,1,''),'saturation':(1.18,0,2,''),
+ 'sun_elevation_deg':(26.,2,90,''),'sun_azimuth_deg':(120.,0,360,'Clockwise from grid north'),'sun_strength':(8.0,0,20,''),'sky_strength':(.05,0,1,''),
+ 'haze_visibility_km':(160.,5,400,'Distance where haze reaches 63%'),'haze_amount':(1.,0,1,''),'saturation':(1.35,0,2,''),
+ 'detail_strength':(1.0,0.,2.,'Strength of procedural surface detail and micro-bump'),
  'boundary_opacity':(0.,0,1,'District line drawn in the terrain material'),'outside_dim':(0.,0,1,'Darken terrain outside the district'),'boundary_width_m':(70.,10,400,''),
  'label_opacity':(0.,0,1,''),'road_width_boost':(1.,1,10,'1 = real width'),'road_highlight':(0.,0,1,'Glow on primary and secondary roads'),
- 'tree_radius':(17.,2,40,'BU, forest scatter radius'),'tree_density':(1.,0,1,''),'building_radius':(70.,5,300,'BU')}
+ 'tree_radius':(24.,2,40,'BU, forest scatter radius'),'tree_density':(1.,0,1,''),'building_radius':(90.,5,300,'BU')}
 for k,(v,a,b,d) in P.items(): CTRL[k]=v;CTRL.id_properties_ui(k).update(min=a,max=b,soft_min=a,soft_max=b,description=d)
 ROOT=empty('GEO_ROOT','01','ARROWS',30)
 for k,v in {'crs':'EPSG:32648','origin_easting':cx,'origin_northing':cy,'origin_lon':G['origin_lonlat'][0],'origin_lat':G['origin_lonlat'][1],'metres_per_unit':100.}.items(): ROOT[k]=v
@@ -33,6 +34,15 @@ def drv(id_,path,expr,idx=-1,**vs):
     f=id_.driver_add(path,idx) if idx>=0 else id_.driver_add(path);d=f.driver;d.type='SCRIPTED'
     for n,p in vs.items(): v=d.variables.new();v.name=n;v.targets[0].id=CTRL;v.targets[0].data_path=f'["{p}"]'
     d.expression=expr
+def fcurves(o):
+    """F-curves of an object's action; Blender 5.x moved them into layers > strips > channelbags."""
+    a=o.animation_data.action
+    if hasattr(a,'fcurves'): return list(a.fcurves)
+    out=[]
+    for layer in getattr(a,'layers',()):
+        for strip in layer.strips:
+            for bag in getattr(strip,'channelbags',()): out.extend(bag.fcurves)
+    return out
 drv(ROOT,'scale','e',2,e='vertical_exaggeration')
 # ---------- node helpers
 class N:
@@ -77,7 +87,13 @@ def zat(x,y):
 # ---------- atmosphere group
 def sky(n,vec):
     x=n.sep(vec);v=n.vm('NORMALIZE',n.com(x[0],x[1],n.m('MAXIMUM',x[2],.09)))
-    k=n.n('ShaderNodeTexSky',{'Vector':v},sky_type='NISHITA',sun_disc=False,altitude=300,air_density=1.0,dust_density=.7,ozone_density=1.6)
+    k=n.n('ShaderNodeTexSky')
+    vi=k.inputs.get('Vector')
+    if vi is not None and vi.enabled: n.put(vi,vec)  # 5.x sky derives direction itself
+    ids={e.identifier for e in k.bl_rna.properties['sky_type'].enum_items}
+    k.sky_type='MULTIPLE_SCATTERING' if 'MULTIPLE_SCATTERING' in ids else 'NISHITA'  # 5.x renamed Nishita
+    k.sun_disc=False;k.altitude=300;k.air_density=1.0;k.ozone_density=1.6
+    setattr(k,'aerosol_density' if hasattr(k,'aerosol_density') else 'dust_density',.7)  # 5.x renamed dust_density
     drv(k,'sun_elevation','radians(v)',v='sun_elevation_deg');drv(k,'sun_rotation','radians(v)',v='sun_azimuth_deg');return k.outputs[0]
 AP=bpy.data.node_groups.new('NG_AerialPerspective','ShaderNodeTree');AP.interface.new_socket('Shader',in_out='INPUT',socket_type='NodeSocketShader');AP.interface.new_socket('Shader',in_out='OUTPUT',socket_type='NodeSocketShader')
 n=N(AP);gi=n.n('NodeGroupInput');go=n.n('NodeGroupOutput');dist=n.n('ShaderNodeCameraData').outputs['View Distance']
@@ -101,23 +117,35 @@ col=n.n('ShaderNodeHueSaturation',{'Saturation':n.val('saturation'),'Color':T(n,
 dist=n.n('ShaderNodeCameraData').outputs['View Distance'];near=n.mr(dist,190.,6.)
 n1=n.n('ShaderNodeTexNoise',{'Vector':flat,'Scale':9.,'Detail':6.,'Roughness':.65}).outputs[0]
 forest=T(n,I_for,uv);vor=n.n('ShaderNodeTexVoronoi',{'Vector':flat,'Scale':10.}).outputs['Distance']
-tex=n.m('ADD',n.m('MULTIPLY',n.m('SUBTRACT',n1,.5),1.5),n.m('MULTIPLY',forest,n.m('SUBTRACT',.35,vor)))
+D=n.val('detail_strength')
+grain=n.n('ShaderNodeTexNoise',{'Vector':flat,'Scale':55.,'Detail':4.,'Roughness':.7}).outputs[0]
+patch=n.n('ShaderNodeTexNoise',{'Vector':flat,'Scale':1.6,'Detail':2.,'Roughness':.55}).outputs[0]
+canopy=n.m('MULTIPLY',n.m('SUBTRACT',grain,.5),n.m('ADD',n.m('MULTIPLY',forest,.9),.25))
+field=n.m('MULTIPLY',n.m('SUBTRACT',patch,.5),n.m('SUBTRACT',1.,n.m('MULTIPLY',forest,.5)))
+tex=n.m('ADD',n.m('ADD',n.m('MULTIPLY',n.m('SUBTRACT',n1,.5),1.5),n.m('MULTIPLY',forest,n.m('SUBTRACT',.35,vor))),n.m('MULTIPLY',n.m('ADD',canopy,n.m('MULTIPLY',field,.6)),D))
+col=n.vm('SCALE',col,sc=n.m('MAXIMUM',.22,n.m('SUBTRACT',1.,n.m('MULTIPLY',n.m('MULTIPLY',forest,D),.50))))
 col=n.vm('SCALE',col,sc=n.m('MAXIMUM',.25,n.m('MULTIPLY_ADD',n.m('MULTIPLY',tex,near),.75,1.)))
 slope=n.sep(n.n('ShaderNodeNewGeometry').outputs['Normal'])[2]
 rock=n.n('ShaderNodeValToRGB',{0:n.n('ShaderNodeTexNoise',{'Vector':n.vm('MULTIPLY',oc,(1.,1.,9.)),'Scale':2.2,'Detail':7.}).outputs[0]}).outputs[0]
-r_=rock.node.color_ramp.elements;r_[0].position=.3;r_[0].color=(.07,.055,.042,1);r_[1].position=.72;r_[1].color=(.30,.235,.17,1)
+r_=rock.node.color_ramp.elements;r_[0].position=.3;r_[0].color=(.08,.065,.052,1);r_[1].position=.72;r_[1].color=(.40,.33,.25,1)
 col=n.mix(n.m('MULTIPLY',n.mr(slope,.80,.55),.8),col,rock)
 sd=n.sep(T(n,I_sdf,uv));dm=n.m('MULTIPLY',n.m('SUBTRACT',sd[0],128/255),255*8.)
 col=n.vm('SCALE',col,sc=n.m('SUBTRACT',1.,n.m('MULTIPLY',n.mr(dm,0.,-160.),n.m('MULTIPLY',n.val('outside_dim'),.75))))
-bump=n.n('ShaderNodeBump',{'Strength':.7,'Distance':n.m('MULTIPLY',near,.09),'Height':tex})
-bs=n.n('ShaderNodeBsdfPrincipled',{'Base Color':col,'Roughness':.92,'Specular IOR Level':.15,'Normal':bump})
+bump=n.n('ShaderNodeBump',{'Strength':.8,'Distance':n.m('MULTIPLY',near,.11),'Height':tex})
+mb=n.n('ShaderNodeBump',{'Strength':n.m('MULTIPLY',D,.45),'Distance':n.m('MULTIPLY',near,.025),'Height':n.m('ADD',n.m('MULTIPLY',grain,forest),n.m('MULTIPLY',patch,.35))})
+n.t.links.new(bump.outputs['Normal'],mb.inputs['Normal'])
+rough=n.m('ADD',.92,n.m('MULTIPLY',n.m('SUBTRACT',n1,.5),.12))
+bs=n.n('ShaderNodeBsdfPrincipled',{'Base Color':col,'Roughness':rough,'Specular IOR Level':.25,'Normal':mb.outputs[0]})
 bw=n.val('boundary_width_m');ln=n.m('MULTIPLY',n.mr(n.m('ABSOLUTE',dm),bw,n.m('MULTIPLY',bw,.45)),n.val('boundary_opacity'))
 rl=n.m('MULTIPLY',n.mr(n.m('MULTIPLY',sd[1],255*4.),60.,22.),n.val('road_highlight'))
 a=n.n('ShaderNodeMixShader',{0:rl,1:bs,2:n.n('ShaderNodeEmission',{0:(1,.93,.78,1),1:1.3})})
 out(n.n('ShaderNodeMixShader',{0:ln,1:a,2:n.n('ShaderNodeEmission',{0:(1.,.62,.12,1),1:2.2})}).outputs[0])
 MW,n,out=material('MAT_Terrain_Wide');o_=n.sep(n.n('ShaderNodeTexCoord').outputs['Object']);w=G['wide_half_m']/50
 c=n.n('ShaderNodeHueSaturation',{'Saturation':n.val('saturation'),'Color':T(n,I_wide,n.com(n.m('MULTIPLY_ADD',o_[0],1/w,.5),n.m('MULTIPLY_ADD',o_[1],1/w,.5)))}).outputs[0]
-c=n.vm('SCALE',c,sc=n.m('SUBTRACT',1.,n.m('MULTIPLY',n.val('outside_dim'),.75)));out(n.n('ShaderNodeBsdfPrincipled',{'Base Color':c,'Roughness':.95,'Specular IOR Level':.1}).outputs[0])
+c=n.vm('SCALE',c,sc=n.m('SUBTRACT',1.,n.m('MULTIPLY',n.val('outside_dim'),.75)))
+wo=n.n('ShaderNodeTexCoord').outputs['Object'];wn=n.n('ShaderNodeTexNoise',{'Vector':wo,'Scale':2.5,'Detail':4.,'Roughness':.6}).outputs[0]
+wb=n.n('ShaderNodeBump',{'Strength':.5,'Distance':.25,'Height':wn})
+out(n.n('ShaderNodeBsdfPrincipled',{'Base Color':c,'Roughness':n.m('ADD',.92,n.m('MULTIPLY',n.m('SUBTRACT',wn,.5),.10)),'Specular IOR Level':.2,'Normal':wb.outputs[0]}).outputs[0])
 # ---------- terrain meshes
 def grid(name,x,y,z,mat,skirt=0,uvs=False,cut=None):
     h,w=z.shape;X,Y=np.meshgrid(x,y);v=np.stack([X,Y,z],-1).reshape(-1,3).astype('f4');i=np.arange(h*w).reshape(h,w)
@@ -155,8 +183,8 @@ def princ(name,base,rough=.9,rnd=0.,nscale=0,spec=.2):
     if nscale:
         t=n.n('ShaderNodeTexNoise',{'Vector':n.n('ShaderNodeTexCoord').outputs['Object'],'Scale':nscale,'Detail':4.}).outputs[0];c=n.vm('SCALE',c,sc=n.mr(t,.3,.7,.45,1.5));nor=n.n('ShaderNodeBump',{'Strength':1.,'Distance':.02,'Height':t})
     out(n.n('ShaderNodeBsdfPrincipled',{'Base Color':c,'Roughness':rough,'Specular IOR Level':spec,'Normal':nor}).outputs[0]);return m
-Mleaf=princ('MAT_Foliage',(.050,.085,.026),.85,.35,75);Mbark=princ('MAT_Bark',(.11,.08,.055));Mrock=princ('MAT_Sandstone',(.24,.19,.14),.95,.2,14)
-Mwall=princ('MAT_Wall',[(.55,.52,.46),(.42,.36,.28),(.60,.58,.54),(.33,.25,.18)]);Mroof=princ('MAT_Roof',[(.34,.35,.36),(.22,.22,.22),(.27,.12,.08),(.42,.43,.44),(.12,.18,.27),(.30,.21,.15)],.5,spec=.4)
+Mleaf=princ('MAT_Foliage',(.042,.082,.022),.85,.45,55);Mleaf2=princ('MAT_Foliage_Light',(.065,.105,.030),.85,.45,55);Mbark=princ('MAT_Bark',(.11,.08,.055));Mrock=princ('MAT_Sandstone',(.28,.22,.16),.95,.2,14)
+Mwall=princ('MAT_Wall',[(.55,.52,.46),(.42,.36,.28),(.60,.58,.54),(.33,.25,.18)],.9,0,6);Mroof=princ('MAT_Roof',[(.34,.35,.36),(.22,.22,.22),(.27,.12,.08),(.42,.43,.44),(.12,.18,.27),(.30,.21,.15),(.48,.30,.10),(.15,.25,.20)],.42,spec=.45,nscale=10)
 rng=np.random.default_rng(7);TREES=bpy.data.collections.new('ASSET_Trees');ROCKS=bpy.data.collections.new('ASSET_Rocks');COL['14'].children.link(TREES);COL['14'].children.link(ROCKS)
 def asset(name,bm,mats,col=None):
     me=bpy.data.meshes.new(name);bm.to_mesh(me);bm.free();[me.materials.append(m) for m in mats];o=bpy.data.objects.new(name,me);(col or COL['14']).objects.link(o);o.asset_mark();return o
@@ -165,10 +193,18 @@ for t in range(4):
     for f in bm.faces:f.material_index=1
     for j in range(8):
         a=rng.uniform(0,6.28);d=rng.uniform(.0,.034) if j else 0;c=Vector((math.cos(a)*d,math.sin(a)*d,h*rng.uniform(.58,.88)));r=rng.uniform(.02,.03)
-        vs=bmesh.ops.create_icosphere(bm,subdivisions=3,radius=r)['verts']
+        vs=bmesh.ops.create_icosphere(bm,subdivisions=2,radius=r)['verts']
         for v in vs: v.co=c+v.co*(1+.55*noise.noise(v.co*95+c*300))*1;v.co.z=c.z+(v.co.z-c.z)*.72
     for f in bm.faces:f.smooth=True
     asset(f'TREE_Dipterocarp_{t+1:02d}',bm,[Mleaf,Mbark],TREES)
+bm=bmesh.new();h=rng.uniform(.14,.19);bmesh.ops.create_cone(bm,segments=8,radius1=.004,radius2=.002,depth=h*.8,matrix=__import__('mathutils').Matrix.Translation((0,0,h*.36)))
+for f in bm.faces:f.material_index=1
+for j in range(6):
+    a=rng.uniform(0,6.28);d=rng.uniform(.0,.034) if j else 0;c=Vector((math.cos(a)*d,math.sin(a)*d,h*rng.uniform(.58,.88)));r=rng.uniform(.032,.045)
+    vs=bmesh.ops.create_icosphere(bm,subdivisions=2,radius=r)['verts']
+    for v in vs: v.co=c+v.co*(1+.55*noise.noise(v.co*95+c*300))*1;v.co.z=c.z+(v.co.z-c.z)*.72
+for f in bm.faces:f.smooth=True
+asset('TREE_Dipterocarp_05',bm,[Mleaf2,Mbark],TREES)
 for t in range(3):
     bm=bmesh.new();bmesh.ops.create_icosphere(bm,subdivisions=4,radius=.06)
     for v in bm.verts: v.co*=1+.5*noise.fractal(v.co*22+Vector((t*9,0,0)),1,2,4);v.co.z*=.6
@@ -185,9 +221,14 @@ def gn(name,ins=()):
     t.interface.new_socket('Geometry',in_out='OUTPUT',socket_type='NodeSocketGeometry');n=N(t);return t,n,n.n('NodeGroupInput').outputs,n.n('NodeGroupOutput').inputs[0],ids
 def mod(o,t,ids,**drv_):
     m=o.modifiers.new(t.name,'NODES');m.node_group=t
+    ins=getattr(getattr(m,'properties',None),'inputs',None)  # Blender 5.x stores GN inputs under modifier.properties.inputs
     for k,v in drv_.items():
         k=k.replace('_',' ')
-        if isinstance(v,str): drv(o,f'modifiers["{m.name}"]["{ids[k]}"]','v',v=v)
+        if ins is not None:
+            s=getattr(ins,ids[k]);p=f'modifiers["{m.name}"].properties.inputs.{ids[k]}.value'
+            if isinstance(v,str): drv(o,p,'v',v=v)
+            else: s.value=v
+        elif isinstance(v,str): drv(o,f'modifiers["{m.name}"]["{ids[k]}"]','v',v=v)
         else: m[ids[k]]=v
     return m
 FL='NodeSocketFloat'
@@ -223,7 +264,7 @@ def scatter(name,coll,spacing,N_,mode):
     n.put(go,i);return t,ids
 def holder(name,col): return add(name,bpy.data.meshes.new(name),col,ROOT)
 t,ids=scatter('GN_ForestScatter',TREES,.085,400,'forest');o=holder('FOREST_Scatter_WorldCover','04');mod(o,t,ids,Exaggeration='vertical_exaggeration',Radius='tree_radius',Density='tree_density');o['note']='Tree area = ESA WorldCover 2021. Individual tree positions are procedural.'
-t,ids=scatter('GN_RockOutcrops',ROCKS,.12,180,'rock');o=holder('MTN_RockOutcrops_Escarpment','03');mod(o,t,ids,Exaggeration='vertical_exaggeration',Radius=11.);o['note']='Placed where DEM slope is steep. Individual rocks are procedural.'
+t,ids=scatter('GN_RockOutcrops',ROCKS,.12,180,'rock');o=holder('MTN_RockOutcrops_Escarpment','03');mod(o,t,ids,Exaggeration='vertical_exaggeration',Radius=14.);o['note']='Placed where DEM slope is steep. Individual rocks are procedural.'
 # buildings
 B=V['bld'];me=bpy.data.meshes.new('URBAN_Buildings_Overture');me.vertices.add(len(B));me.vertices.foreach_set('co',B[:,:3].ravel())
 for i,a in enumerate(('len','wid','rot','hgt')): q=me.attributes.new(a,'FLOAT','POINT');q.data.foreach_set('value',B[:,3+i].copy())
@@ -234,11 +275,11 @@ sel=n.m('MULTIPLY',n.m('LESS_THAN',n.vm('DISTANCE',pos,loc),gi['Radius']),n.m('L
 pts=n.n('GeometryNodeMeshToPoints',{'Mesh':gi[0],'Selection':n.m('GREATER_THAN',sel,.5)}).outputs[0];hi=n.n('GeometryNodeObjectInfo',{'Object':HOUSE,'As Instance':True}).outputs['Geometry']
 n.put(go,n.n('GeometryNodeInstanceOnPoints',{'Points':pts,'Instance':hi,'Rotation':n.com(0.,0.,at('rot')),'Scale':n.com(at('len'),at('wid'),n.m('DIVIDE',at('hgt'),gi['Exaggeration']))}).outputs[0]);mod(o,t,ids,Exaggeration='vertical_exaggeration',Radius='building_radius')
 # roads / rivers
-Masph=princ('MAT_Asphalt',(.115,.112,.108),.85);Mlat=princ('MAT_LateriteTrack',(.30,.155,.085),.95)
+Masph=princ('MAT_Asphalt',(.085,.085,.08),.82,0,12);Mlat=princ('MAT_LateriteTrack',(.32,.17,.09),.95,0,30)
 Mwater,n,out=material('MAT_Water');oc=n.n('ShaderNodeTexCoord').outputs['Object'];wv=n.n('ShaderNodeTexNoise',{'Vector':oc,'Scale':22.,'Detail':5.,'Roughness':.6}).outputs[0]
 wo=n.sep(oc);wd=n.m('MULTIPLY',n.m('SUBTRACT',n.sep(T(n,I_sdf,n.com(n.m('MULTIPLY_ADD',wo[0],1/SX,.5),n.m('MULTIPLY_ADD',wo[1],1/SY,.5))))[0],128/255),255*8.);bw=n.val('boundary_width_m')
 wl=n.m('MULTIPLY',n.mr(n.m('ABSOLUTE',wd),bw,n.m('MULTIPLY',bw,.45)),n.val('boundary_opacity'))
-wb_=(n.n('ShaderNodeBsdfPrincipled',{'Base Color':n.mix(n.n('ShaderNodeTexNoise',{'Vector':oc,'Scale':.12}).outputs[0],(.012,.030,.030,1),(.030,.055,.042,1)),'Roughness':.12,'IOR':1.333,'Normal':n.n('ShaderNodeBump',{'Strength':.12,'Distance':.02,'Height':wv})}).outputs[0])
+wb_=(n.n('ShaderNodeBsdfPrincipled',{'Base Color':n.mix(n.n('ShaderNodeTexNoise',{'Vector':oc,'Scale':.12}).outputs[0],(.008,.024,.030,1),(.022,.055,.050,1)),'Roughness':.06,'IOR':1.333,'Specular IOR Level':.5,'Normal':n.n('ShaderNodeBump',{'Strength':.25,'Distance':.03,'Height':wv})}).outputs[0])
 out(n.n('ShaderNodeMixShader',{0:wl,1:wb_,2:n.n('ShaderNodeEmission',{0:(1.,.62,.12,1),1:2.2})}).outputs[0])
 tR,n,gi,go,rid=gn('GN_Ribbon',[('Half Width m',FL,3.),('Boost',FL,1.),('Material','NodeSocketMaterial',None)] if 0 else [('Half Width m',FL,3.),('Boost',FL,1.)])
 hw=n.m('MULTIPLY',n.m('DIVIDE',gi['Half Width m'],100.),gi['Boost']);cv=n.n('GeometryNodeMeshToCurve',{0:gi[0]}).outputs[0];sn=n.n('GeometryNodeSetCurveNormal',{'Curve':cv});
@@ -273,17 +314,17 @@ for p in POI:
 # ---------- clouds
 import openvdb
 CL=empty('CTRL_CLOUD_DRIFT','09','CUBE',10);Mc=bpy.data.materials.new('MAT_Cloud');Mc.use_nodes=True;Mc.node_tree.nodes.clear();n=N(Mc.node_tree)
-n.n('ShaderNodeOutputMaterial',{'Volume':n.n('ShaderNodeVolumePrincipled',{'Color':(1,1,1,1),'Density':n.m('MULTIPLY_ADD',n.n('ShaderNodeLightPath').outputs['Is Shadow Ray'],-.86,.9),'Anisotropy':.3,'Emission Strength':n.m('MULTIPLY',n.n('ShaderNodeVolumeInfo').outputs['Density'],.06),'Emission Color':(.62,.76,1,1)})});Mc.cycles.volume_step_rate=2
+n.n('ShaderNodeOutputMaterial',{'Volume':n.n('ShaderNodeVolumePrincipled',{'Color':(1,1,1,1),'Density':n.m('MULTIPLY_ADD',n.n('ShaderNodeLightPath').outputs['Is Shadow Ray'],-.84,1.05),'Anisotropy':.3,'Emission Strength':n.m('MULTIPLY',n.n('ShaderNodeVolumeInfo').outputs['Density'],.045),'Emission Color':(.62,.76,1,1)})});Mc.cycles.volume_step_rate=2
 vols=[]
 for i in(1,2,3):
     d=np.load(f'{R}/data/vdb/cloud_{i}.npy').astype('f4');g=openvdb.FloatGrid();g.copyFromArray(d,tolerance=.003);g.name='density';g.gridClass=openvdb.GridClass.FOG_VOLUME;xf=openvdb.createLinearTransform(.2);xf.postTranslate((-12.8,-11.2,0));g.transform=xf;openvdb.write(f'{R}/data/vdb/cloud_{i}.vdb',[g])
     v=bpy.data.volumes.new(f'VOL_Cumulus_{i}');v.filepath=f'//data/vdb/cloud_{i}.vdb';v.materials.append(Mc);vols.append(v)
 rng=np.random.default_rng(21)
 for i,(x,y) in enumerate([(-150,120),(-60,190),(70,150),(165,205),(190,60),(-190,-20),(-110,-90),(60,-150),(150,-90),(-30,-220),(110,-230),(-180,230),(20,60),(-200,-170)]):
-    o=add(f'CLOUD_{i+1:02d}',vols[i%3],'09',CL);o.location=(x+rng.uniform(-12,12),y+rng.uniform(-12,12),rng.uniform(19,24));s=rng.uniform(1.1,2.3);o.scale=(s,s,s*.85);o.rotation_euler[2]=rng.uniform(0,6.28)
+    o=add(f'CLOUD_{i+1:02d}',vols[i%3],'09',CL);o.location=(x+rng.uniform(-12,12),y+rng.uniform(-12,12),rng.uniform(19,24));s=rng.uniform(1.2,2.4);o.scale=(s,s,s*.85);o.rotation_euler[2]=rng.uniform(0,6.28)
 CL['note']='Artistic clouds, not observed weather'
 # ---------- light
-L=bpy.data.lights.new('LIGHT_Sun','SUN');L.angle=math.radians(.6);L.color=(1,.9,.76);drv(L,'energy','v',v='sun_strength');o=add('LIGHT_Sun',L,'10');o.location=(0,0,120);drv(o,'rotation_euler','radians(90-v)',0,v='sun_elevation_deg');drv(o,'rotation_euler','radians(180-v)',2,v='sun_azimuth_deg')
+L=bpy.data.lights.new('LIGHT_Sun','SUN');L.angle=math.radians(.4);L.color=(1,.87,.70);drv(L,'energy','v',v='sun_strength');o=add('LIGHT_Sun',L,'10');o.location=(0,0,120);drv(o,'rotation_euler','radians(90-v)',0,v='sun_elevation_deg');drv(o,'rotation_euler','radians(180-v)',2,v='sun_azimuth_deg')
 # ---------- cameras
 PT={p['id']:Vector(p['local']) for p in POI};TOWN=PT['POI_town_493891723'];PK=PT['POI_peak_13324041159'];PD=PT['POI_peak_13324041158'];VP=PT['POI_viewpoint_11532845369']
 F=240
@@ -316,7 +357,7 @@ def bez(name,pts):
 def follow(o,path,f0,f1):
     k=o.constraints.new('FOLLOW_PATH');k.name='PATH';k.target=path;k.use_fixed_location=True;k.use_curve_follow=False
     for f,v in((f0,0.),(f1,1.)): k.offset_factor=v;k.keyframe_insert('offset_factor',frame=f)
-    for fc in o.animation_data.action.fcurves:
+    for fc in fcurves(o):
         for kp in fc.keyframe_points: kp.interpolation='BEZIER';kp.handle_left_type=kp.handle_right_type='FREE'
         a,b=fc.keyframe_points;d=(b.co.x-a.co.x);a.handle_right=(a.co.x+d*.33,.12);a.handle_left=(a.co.x-d*.33,0);b.handle_left=(b.co.x-d*.33,.88);b.handle_right=(b.co.x+d*.33,1)
 for i,(nm,lens,cp,tp) in enumerate(SHOTS):
@@ -356,7 +397,7 @@ key('boundary_opacity',[(30,0.),(90,1.),(210,1.),(240,0.)]);key('outside_dim',[(
 q=5*F;key('haze_amount',[(1,.4),(239,.4),(241,1.)])
 key('label_opacity',[(q+120,0.),(q+165,1.),(q+239,1.),(q+240,0.)])
 CL.location=(0,0,0);CL.keyframe_insert('location',frame=1);CL.location=(26,9,0);CL.keyframe_insert('location',frame=F*8)
-for fc in CL.animation_data.action.fcurves:
+for fc in fcurves(CL):
     for k in fc.keyframe_points:k.interpolation='LINEAR'
 # ---------- render base + tools
 O=empty('OUT_RENDER_SETTINGS','13','CUBE',5);O['info']='Presets: see Text Editor > basemaps_tools.py or the N-panel tab BASE MAPS'
