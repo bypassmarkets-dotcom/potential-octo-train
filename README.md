@@ -142,3 +142,4 @@ ffmpeg -framerate 30 -i CAMERA_06_LocationReveal_%04d.png -c:v libx264 -crf 16 -
 เครื่องทดสอบมี RAM 1.9 GB ไม่มี GPU จึงเรนเดอร์ FULL ที่ LOD0 พร้อมเมฆไม่สำเร็จ (ถูกระบบหยุดเพราะหน่วยความจำไม่พอ) ภาพทดสอบ FULL ข้างบนจึงเป็น LOD1 และปิดเมฆ การเรนเดอร์ FINAL ครบชุดควรทำบนเครื่องที่มี RAM 8 GB ขึ้นไปหรือมี GPU หรือใช้ `--strips 4 --set terrain_lod=1 --no-clouds` แล้วทดสอบหนึ่งเฟรมก่อน
 "# potential-octo-train" 
 "# fantastic-telegram" 
+"# fantastic-telegram" 
